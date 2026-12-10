@@ -74,8 +74,11 @@ export const putPin = async (req: Request, res: Response) => {
 	}
 
 	// claim the pin
-	await validatePin(parsed.data.pin, user)
+	try {
+		await validatePin(parsed.data.pin, user)
+	} catch (error) {
+		return res.status(400).send((error as Error).message)
+	}
 
-	res.status(200)
-	res.send()
+	return res.status(200).send()
 }
